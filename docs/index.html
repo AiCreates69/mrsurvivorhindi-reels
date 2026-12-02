@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday, Jeena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, playful, just for her
+   IDEA: a sealed love letter that opens onto a birthday cake she blows out herself
+   PICTURE: big SVG cake with flickering candles, then confetti + hearts
+   COLOUR/TYPE: raspberry field, blush paper, warm gold flame; Dancing Script + Nunito
+   LAYOUT: one-screen stages (envelope → cake → wish), then a letter and reasons below */
+:root{color-scheme:light dark;
+ --bg:light-dark(#b3123f,#3a0718);--bg2:light-dark(#8e0c31,#260410);
+ --paper:light-dark(#fff3f5,#fbe6ea);--ink:#fff;--pink:#ffd6de;--gold:#ffc94a;--deep:#5a0820}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.stage{min-height:100svh;display:grid;place-items:center;text-align:center;padding:32px max(5vw,16px);position:relative}
+h1,h2,.script{font-family:"Dancing Script",cursive;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,9vw,92px)}h2{font-size:clamp(34px,6vw,52px)}
+.sub{font-size:17px;opacity:.9;margin:14px auto 0;max-width:34ch}
+button{font:800 17px Nunito,sans-serif;min-height:48px;padding:12px 26px;border-radius:999px;border:0;background:var(--gold);color:var(--deep);cursor:pointer;box-shadow:0 6px 0 #c98f12,0 12px 30px #0004;transition:transform .15s}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #c98f12}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+/* envelope */
+.env{width:min(340px,80vw);aspect-ratio:3/2;position:relative;cursor:pointer;margin:28px auto;filter:drop-shadow(0 18px 30px #0005);border:0;background:none;padding:0;box-shadow:none}
+.env svg{width:100%;height:100%;overflow:visible}
+.env .flap{transform-origin:50% 0;transition:transform .7s ease}
+.env.open .flap{transform:scaleY(-1)}
+.env:hover{transform:rotate(-2deg)}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+/* cake */
+.cake{width:min(420px,88vw);margin:18px auto 8px}
+.cake svg{width:100%;height:auto;display:block;overflow:visible}
+.candle{cursor:pointer}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.12) rotate(3deg)}}
+.out .flame{animation:none;transform:scale(0);transition:transform .35s}
+.smoke{opacity:0}.out .smoke{animation:smoke 1.6s ease-out forwards}
+@keyframes smoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
+.hidden{display:none!important}
+.fade{animation:fade .9s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}}
+/* letter */
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.letter{max-width:640px;margin:0 auto;background:var(--paper);color:#4a0a1e;border-radius:6px;padding:clamp(28px,5vw,56px);box-shadow:0 24px 60px #0006;position:relative;transform:rotate(-.6deg)}
+.letter h2{color:#b3123f;margin-bottom:18px}
+.letter p{margin:0 0 14px}
+.sign{font-family:"Dancing Script",cursive;font-size:30px;color:#b3123f;text-align:right;margin-top:24px}
+.reasons{max-width:960px;margin:0 auto;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;margin-top:28px}
+.card{perspective:800px;height:150px;cursor:pointer;background:none;border:0;padding:0;box-shadow:none;border-radius:16px;min-height:0}
+.card:active{transform:none}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.f,.b{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;padding:16px;backface-visibility:hidden;font-weight:600}
+.f{background:#ffffff1f;border:2px dashed #ffffff66;color:#fff;font:700 30px "Dancing Script",cursive}
+.b{background:var(--pink);color:#5a0820;transform:rotateY(180deg);font-size:16px;line-height:1.4}
+.memories{text-align:center}
+.pol{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 8px 40px;max-width:1100px;margin:0 auto;justify-content:safe center}
+.ph{flex:none;width:min(260px,72vw);scroll-snap-align:center;background:#fff;padding:12px 12px 16px;border-radius:4px;box-shadow:0 16px 36px #0006;color:#5a0820;margin:0}
+.ph:nth-child(odd){transform:rotate(-3deg)}.ph:nth-child(even){transform:rotate(2.5deg)}
+.ph img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#ffd6de}
+.ph figcaption{font:700 22px "Dancing Script",cursive;margin-top:10px;line-height:1.2}
+.final{text-align:center;padding-bottom:90px}
+.big-heart{font-size:0;width:120px;height:120px;margin:24px auto}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height:100%}
+.edit{font-size:13px;opacity:.75;margin-top:40px}
+.edit input{font:16px Nunito;padding:10px 14px;border-radius:10px;border:0;min-height:44px;width:min(240px,70vw)}
+.edit button{min-height:44px;padding:8px 16px;font-size:15px;box-shadow:none;margin-left:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<!-- STAGE 1: envelope -->
+<section class="stage" id="s1">
+ <div>
+  <p class="sub" style="margin:0 auto 6px">Kisi ne ek letter chhoda hai, sirf</p>
+  <h1 class="nm">Jeena</h1>
+  <p class="sub" style="margin-top:4px">ke liye 💌</p>
+  <button class="env" id="env" aria-label="Open the letter">
+   <svg viewBox="0 0 300 200" aria-hidden="true">
+    <rect x="0" y="0" width="300" height="200" rx="10" fill="#fff3f5"/>
+    <path d="M0 200 L150 95 L300 200 Z" fill="#ffd6de"/>
+    <path d="M0 0 L150 110 L300 0" fill="none" stroke="#f3b8c4" stroke-width="2"/>
+    <g class="flap"><path d="M0 0 L150 112 L300 0 Z" fill="#ffe4ea" stroke="#f3b8c4" stroke-width="2"/></g>
+    <g class="pulse" style="transform-origin:150px 108px"><path d="M150 128 C128 112 122 96 136 90 C144 87 150 93 150 98 C150 93 156 87 164 90 C178 96 172 112 150 128Z" fill="#d81b4a"/></g>
+   </svg>
+  </button>
+  <p class="sub">Envelope pe tap karo aur kholo</p>
+ </div>
+</section>
+
+<!-- STAGE 2: cake -->
+<section class="stage hidden" id="s2">
+ <div class="fade">
+  <h2>Aankhein band karo &amp; ek wish maango…</h2>
+  <div class="cake" id="cake">
+   <svg viewBox="0 0 400 330" aria-label="Birthday cake with candles">
+    <ellipse cx="200" cy="312" rx="185" ry="16" fill="#0003"/>
+    <ellipse cx="200" cy="300" rx="175" ry="18" fill="#fff"/>
+    <rect x="50" y="200" width="300" height="95" rx="10" fill="#ffd6de"/>
+    <ellipse cx="200" cy="295" rx="150" ry="14" fill="#f4b3c2"/>
+    <path d="M50 214 q25 26 50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+    <rect x="80" y="130" width="240" height="80" rx="10" fill="#fff3f5"/>
+    <path d="M80 142 q20 22 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#d81b4a" stroke-width="10" stroke-linecap="round"/>
+    <g fill="#ffc94a"><circle cx="110" cy="250" r="5"/><circle cx="170" cy="262" r="5"/><circle cx="230" cy="250" r="5"/><circle cx="290" cy="262" r="5"/><circle cx="130" cy="185" r="4"/><circle cx="200" cy="178" r="4"/><circle cx="270" cy="185" r="4"/></g>
+    <g id="candles"></g>
+   </svg>
+  </div>
+  <p class="sub" id="hint">Ab har candle pe tap karke bujhao 🕯️</p>
+ </div>
+</section>
+
+<!-- STAGE 3: reveal -->
+<div id="s3" class="hidden">
+ <section class="stage">
+  <div class="fade">
+   <p class="sub" style="margin:0 auto 4px">Happy Birthday</p>
+   <h1 class="nm">Jeena</h1>
+   <p class="sub">Jis din tum paida hui, duniya thodi aur khoobsurat ho gayi — aur jis din tum mili, meri duniya poori badal gayi.</p>
+   <p class="sub" style="font-size:14px;opacity:.75;margin-top:28px">Neeche scroll karo ↓ abhi aur bhi hai</p>
+  </div>
+ </section>
+
+ <section class="band">
+  <div class="letter">
+   <h2>Meri pyaari <span class="nm">Jeena</span>,</h2>
+   <p>Happy birthday meri jaan! Tum andar se bhi aur bahar se bhi sabse khoobsurat insaan ho jise main jaanta hoon. Maine socha tumhare liye kuch aisa banaun jo tum kabhi bhi khol ke dekh sako, aur yaad rakho ki tum mere liye kitni special ho.</p>
+   <p>Tumhare saath normal din bhi celebration lagta hai. Tumhari ek smile mera kharab se kharab mood theek kar deti hai, tumhari hasi meri favourite sound hai, aur tumse baat karna mere poore din ka best part hota hai.</p>
+   <p>Thank you meri itni care karne ke liye, mujhe jhelne ke liye 😄, tumhare silly jokes ke liye, aur sabse zyada — mujhe choose karne ke liye. Promise karta hoon, tumhe hamesha hasata rahunga, har mushkil mein tumhara haath pakde rahunga, aur tumhe celebrate karta rahunga — sirf aaj nahi, hamesha.</p>
+   <p>Bhagwan kare ye saal tumhe woh sab de jo tumne kabhi maanga hai — kyunki tum uss sab ki, aur usse bhi zyada ki haqdaar ho.</p>
+   <div class="sign">Hamesha tumhara ❤</div>
+  </div>
+ </section>
+
+
+ <section class="band memories hidden" id="mem">
+  <h2>Hamari yaadein 📸</h2>
+  <p class="sub">Har photo ke peeche ek kahani hai</p>
+  <div class="pol" id="pol"></div>
+ </section>
+ <section class="band reasons">
+  <h2>Kuch reasons kyun main tumse itna pyaar karta hoon</h2>
+  <p class="sub">Har heart pe tap karke kholo</p>
+  <div class="grid" id="grid"></div>
+ </section>
+
+ <section class="band final">
+  <h2>Ek aakhri baat…</h2>
+  <p class="sub">Is heart pe tap karo</p>
+  <button class="big-heart pulse" id="bigHeart" aria-label="Big heart" style="background:none;box-shadow:none;padding:0">
+   <svg viewBox="0 0 100 90" width="120" height="108"><path d="M50 86 C10 60 0 38 10 20 C20 2 42 4 50 22 C58 4 80 2 90 20 C100 38 90 60 50 86Z" fill="#ffc94a"/></svg>
+  </button>
+  <h2 id="iloveyou" class="hidden fade">I love you, <span class="nm">Jeena</span> ❤<br><span style="font-size:.6em">Hamesha. Har din. Har janam. 🥹</span></h2>
+  <div class="edit hidden" id="edit">
+   <div>Is page pe naam set karo:</div>
+   <input id="nameIn" placeholder="Uska naam" aria-label="Her name"><button id="nameBtn">Set</button>
+  </div>
+ </section>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* name comes from the link: …#Priya or #Riya-Sharma */
+const setName=n=>{document.querySelectorAll('.nm').forEach(e=>e.textContent=n);document.title='Happy Birthday, '+n};
+const readHash=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}h=h.replace(/[-_]+/g,' ').trim().slice(0,40);return h};
+const hn=readHash();
+if(hn){setName(hn);$('#edit').classList.add('hidden')}
+addEventListener('hashchange',()=>{const n=readHash();if(n)setName(n)});
+$('#nameBtn').addEventListener('click',()=>{const v=$('#nameIn').value.trim();if(!v)return;setName(v);location.hash=v.replace(/\s+/g,'-')});
+
+/* confetti + hearts */
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],running=false;
+const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio};size();addEventListener('resize',size);
+const cols=['#ffc94a','#ffd6de','#ffffff','#ff5c8a','#ff9eb5'];
+function burst(n,hearts){
+ const W=cv.width,H=cv.height;
+ for(let i=0;i<n;i++)parts.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.55,vx:(Math.random()-.5)*16*devicePixelRatio,vy:-(Math.random()*16+8)*devicePixelRatio,r:(Math.random()*6+4)*devicePixelRatio,c:cols[i%cols.length],a:Math.random()*6,h:hearts&&Math.random()<.5,life:1});
+ if(!running){running=true;requestAnimationFrame(tick)}
+}
+function heart(x,y,r){cx.beginPath();cx.moveTo(x,y+r*.6);cx.bezierCurveTo(x-r*1.4,y-r*.4,x-r*.6,y-r*1.4,x,y-r*.5);cx.bezierCurveTo(x+r*.6,y-r*1.4,x+r*1.4,y-r*.4,x,y+r*.6);cx.fill()}
+function tick(){
+ cx.clearRect(0,0,cv.width,cv.height);
+ parts=parts.filter(p=>p.life>0&&p.y<cv.height+40);
+ for(const p of parts){p.vy+=.35*devicePixelRatio;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=.1;p.life-=.004;
+  cx.globalAlpha=Math.max(p.life,0);cx.fillStyle=p.c;
+  if(p.h)heart(p.x,p.y,p.r*1.3);else{cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()}}
+ cx.globalAlpha=1;
+ if(parts.length)requestAnimationFrame(tick);else running=false;
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const party=(n,h)=>{if(!reduced)burst(n,h)};
+
+/* stage 1 → 2 */
+$('#env').addEventListener('click',()=>{
+ $('#env').classList.add('open');party(60,true);
+ setTimeout(()=>{$('#s1').classList.add('hidden');$('#s2').classList.remove('hidden');scrollTo(0,0)},900);
+});
+
+/* candles */
+const xs=[130,165,200,235,270],cc=['#ffd6de','#ffc94a','#ff5c8a','#ffc94a','#ffd6de'];
+$('#candles').innerHTML=xs.map((x,i)=>`<g class="candle" data-i="${i}" role="button" tabindex="0" aria-label="Candle ${i+1}">
+ <rect x="${x-14}" y="40" width="28" height="100" fill="transparent"/>
+ <rect x="${x-6}" y="82" width="12" height="50" rx="3" fill="${cc[i]}" stroke="#fff" stroke-width="2"/>
+ <line x1="${x}" y1="82" x2="${x}" y2="74" stroke="#5a0820" stroke-width="2"/>
+ <path class="flame" d="M${x} 50 C${x+9} 62 ${x+8} 74 ${x} 76 C${x-8} 74 ${x-9} 62 ${x} 50Z" fill="#ffc94a"/>
+ <circle class="smoke" cx="${x}" cy="68" r="5" fill="#fff"/></g>`).join('');
+let left=xs.length;
+const blow=g=>{if(g.classList.contains('out'))return;g.classList.add('out');left--;
+ $('#hint').textContent=left?`Bas ${left} aur…`:'Yayyy! 🎉';
+ if(!left)setTimeout(reveal,900)};
+document.querySelectorAll('.candle').forEach(g=>{g.addEventListener('click',()=>blow(g));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();blow(g)}})});
+
+function reveal(){
+ $('#s2').classList.add('hidden');$('#s3').classList.remove('hidden');scrollTo(0,0);
+ party(220,true);setTimeout(()=>party(160,true),700);
+}
+
+
+/* photos: files published beside the page as photos/1.jpg … */
+const PHOTOS=[/*PHOTOS*/];
+if(PHOTOS.length){$('#mem').classList.remove('hidden');
+ $('#pol').innerHTML=PHOTOS.map(p=>`<figure class="ph"><img src="${esc(p.src)}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)}</figcaption></figure>`).join('')}
+/* reasons */
+const reasons=["Tumhari smile — sab kuch theek kar deti hai","Mere bekaar jokes pe bhi tum hasti ho 😄","Tum sabka kitna khayal rakhti ho","Tumhari wajah se main ek better insaan banna chahta hoon","Hamari late-night baatein jo kabhi khatam hi nahi hoti","Bina try kiye bhi tum itni khoobsurat lagti ho","Tum meri safe place ho","Bas isliye kyunki tum, tum ho ❤"];
+$('#grid').innerHTML=reasons.map((r,i)=>`<button class="card" aria-label="Reason ${i+1}"><div class="in"><div class="f">❤ ${i+1}</div><div class="b">${esc(r)}</div></div></button>`).join('');
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('flip')));
+
+/* final */
+$('#bigHeart').addEventListener('click',()=>{$('#iloveyou').classList.remove('hidden');party(260,true)});
+}
+</script>
+</body>
+</html>
